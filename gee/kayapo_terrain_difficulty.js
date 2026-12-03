@@ -1,11 +1,12 @@
-/**** ÍNDICE DE DIFICULTAD DEL TERRENO – 90 m (AOI: areaestudio2) ****/
+/**** TERRAIN DIFFICULTY INDEX – 90 m (Kayapó Territory, Pará, Brazil) ****/
+/**** ÍNDICE DE DIFICULTAD DEL TERRENO – 90 m (Territorio Kayapó, Pará, Brasil) ****/
 
-/* ========== 0) AOI y constantes ========== */
-var areaestudio4 = ee.FeatureCollection('projects/titanium-vision-322421/assets/areaestudio4');
+/* ========== 0) AOI & Constants / AOI y constantes ========== */
+// Replace with your own Google Earth Engine FeatureCollection asset for the Area of Interest (AOI).
+// Reemplaza con tu propio asset FeatureCollection en Google Earth Engine para el Área de Interés (AOI).
+var AOI_ASSET_ID = 'projects/titanium-vision-322421/assets/areaestudio4';
+var areaestudio4 = ee.FeatureCollection(AOI_ASSET_ID);
 var aoi = areaestudio4.geometry();
-// // Si fuera Feature:
-// var areaestudio4 = ee.Feature('projects/titanium-vision-322421/assets/areaestudio4');
-// var aoi = areaestudio4.geometry();
 
 var CRS = 'EPSG:3857';
 var SCALE = 90;
@@ -14,7 +15,7 @@ var now = ee.Date(new Date());
 Map.centerObject(aoi, 9);
 Map.addLayer(aoi, {color: 'red'}, 'AOI');
 
-/* ========== 1) Utilidades súper robustas ========== */
+/* ========== 1) Normalization utilities / Utilidades de normalización ========== */
 function rescale(img, minV, maxV) {
   return img.subtract(minV).divide(ee.Number(maxV).subtract(minV)).clamp(0, 1);
 }

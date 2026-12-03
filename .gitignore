@@ -1,0 +1,15 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# QGIS temporary files
+*.qgz~
+*.qgs~
+*.aux.xml
+
+# Temporary exports
+*.tif
+*.tiff
+*.tmp
